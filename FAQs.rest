@@ -1,3 +1,4 @@
-FAQs
-====
+Why use ergonomica?
+-------------------
 
+Ergonomica is a Python-based console language, integrating modules such as :code:`os`, :code:`shutil`, and :code:`subprocess` into a fast, easy-to use environment. It allows for functional programming tools and operations that would otherwise require obscure :code:`grep` or :code:`sed` commands.
