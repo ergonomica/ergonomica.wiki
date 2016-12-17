@@ -1,6 +1,3 @@
-Examples
-========
-
 Mapping a function
 ------------------
 
