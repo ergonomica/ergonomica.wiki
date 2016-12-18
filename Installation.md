@@ -19,6 +19,12 @@ Then install ergonomica:
 brew install ergonomica
 ```
 
+Then, install the Python dependencies
+
+```
+pip install --user ptpython requests
+```
+
 Linux
 =====
 
@@ -41,7 +47,19 @@ Then install ergonomica:
 brew install ergonomica
 ```
 
+Then, install the Python dependencies
+
+```
+pip install --user ptpython requests
+```
+
 Windows
 =======
+
+Install the Python dependencies
+
+```
+pip install --user ptpython requests
+```
 
 Download ergonomica as a [.ZIP file](https://github.com/ergonomica/ergonomica/archive/master.zip) and unzip it. Run `ergo_setup.bat`. Then, the `ergonomica` file within the unzipped directory may be run to run Ergonomica.
