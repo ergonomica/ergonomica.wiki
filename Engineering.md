@@ -52,3 +52,6 @@ class StaticPipeline(Pipeline):
     def setstack_kwargs(self, item):
         self.args.append(item)
 ```
+
+The runtime, executed on each command separated by a `->`, proceeds as follows:
+- 
