@@ -43,10 +43,12 @@ Open a Bash shell. If STRINGs specified, evaluate strings in Bash.
 
 Thanks to [Jiaaro](http://stackoverflow.com/users/2908/jiaaro) for [this trick](http://stackoverflow.com/posts/68424/revisions).
 
-## cd
-
+## cd [FILE,NEWPATH,...]
+Copy files.
 
 ### Example
+
+    cd 
 
 ## clear
 
@@ -62,23 +64,18 @@ Thanks to [Jiaaro](http://stackoverflow.com/users/2908/jiaaro) for [this trick](
 ## echo
 
 
-edit
-----
+## edit
 
-equal
------
+## equal
 
-ergo_help
----------
+## ergo_help
 
-export
-------
+## export
 
-find
-----
 
-fish
-----
+## find
+
+## fish
 
 free
 ----
