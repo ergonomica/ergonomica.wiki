@@ -1,7 +1,7 @@
 To customize Ergonomica, you can edit the file `~/.ergo/.ergo_profile`. The following commands can be used in `.ergo_profile`:
 
 ## Comments
-Comments begin with a \#.
+Comments begin with a \#. Blank lines are also ignored.
 
 ### Example
 
