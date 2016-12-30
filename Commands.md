@@ -460,72 +460,200 @@ Remove FILEs (works for directories as well)
     trickery_lesson.mp4
     superhero.run
 
-## rmtree FILE,…
+## rmtree [FILE,...]
 Removes the entire directory path to each FILE.    
 
 ### Example
 
-## set
+    $ ls
+    a
+    b
+    $ ls a
+    example.txt
+    $ rmtree a/example.txt
+    $ ls
+    b
+
+## set {KEY:VALUE,...}
+Set the value of each KEY to its corresponding VALUE.
 
 ### Example
 
+    $ set is_ergonomica_awesome 1
+    $ get is_ergonomica_awesome
+    1
 
 
-## shuffle
-
-### Example
-
-
-## size
-
-### Example
-
-
-## sort
+## shuffle [STRING,...]
+Shuffle all input.
 
 ### Example
 
+    $ shuffle 1 2 3
+    3 1 2
 
-## string_find
-
-### Example
-
-
-## swap
+## size [FILE,...] {unit:UNIT}
+Prints the size of each file. If unit specified, displays size in that unit (B, kB, MB,...).
 
 ### Example
 
+    $ size letter.txt 1hr_drone.3dv
+    letter.txt : 2 kilobyte(s)
+    1hr_drone.3dv : 20 gigabyte(s)
 
-## title
+## sort [DIR=.] {exp:expression}
+Sorts each file into a folder with name=the match of *exp* in its name.
 
 ### Example
 
+    $ ls
+    a.txt
+    abel.txt
+    annie.txt
+    beth.txt
+    $ sort {exp:.}
+    $ ls
+    a
+    b
+    $ ls a
+    a.txt
+    abel.txt
+    annie.txt
+    $ ls b
+    beth.txt
+
+## string_find [DIR=.] {name:PATTERN=*}
+Finds all lines in files in DIR (recursively) that match PATTERN.
+
+### Example
+
+    $ ls
+    a.txt
+    b.txt
+    $ string_find {name:example}
+    a.txt, line 2
+    this is an example
+    b.txt, line 34
+    exam + ple = example
+
+## swap FILE1 FILE2
+Swaps filenames of FILE1 and FILE2.
+
+### Example
+
+    $ read a.txt b.txt
+    hello
+    goodbye
+    $ swap a.txt b.txt
+    goodbye
+    hello
+
+## title TITLE
+Set the title of the current terminal window to TITLE.
+
+### Example
+
+    title cool_process
+    <title of terminal window is now cool_process>
 
 ## users
 
+Returns a list of currently logged in users.
+
 ### Example
+
+    $ users
+    13:40  up  2:59, 8 users, load averages: 3.46 3.26 2.67
+    USER     TTY      FROM              LOGIN@  IDLE WHAT
+    lschumm  console  -                10:42    2:58 -
+    lschumm  s000     -                13:25      15 /usr/bin/python /usr/local/bin
+    lschumm  s001     -                13:25      10 /usr/bin/python /usr/local/bin
+    lschumm  s002     -                13:40       - /usr/bin/python /usr/local/bin
+    lschumm  s003     -                13:40       - w
+    lschumm  s005     -                10:59    2:23 emacs cp.py
+    lschumm  s006     -                11:15    2:25 /usr/bin/python /usr/local/bin
+    lschumm  s021     -                12:09       - emacs test.py
 
 
 ## version
+Return ergonomica version information.
 
 ### Example
 
+    $ version
+    Ergonomica 1.0.0-beta.17 (edffd7d).
 
-## weather
+
+## weather [CITYNAME,…]
+Return the weather (wttr.in) for all cities specified.
+
 
 ### Example
 
+```
+$ weather chicago
+Weather for City: Chicago, United States of America
+
+    \  /       Partly cloudy
+  _ /"".-.     19 – 30 °F     
+    \_(   ).   → 12 mph       
+    /(___(__)  9 mi           
+               0.0 in         
+                                                       ┌─────────────┐                                                       
+┌──────────────────────────────┬───────────────────────┤ Fri 30. Dec ├───────────────────────┬──────────────────────────────┐
+│           Morning            │             Noon      └──────┬──────┘    Evening            │            Night             │
+├──────────────────────────────┼──────────────────────────────┼──────────────────────────────┼──────────────────────────────┤
+│               Overcast       │               Overcast       │               Overcast       │               Overcast       │
+│      .--.     15 – 30 °F     │      .--.     19 – 30 °F     │      .--.     21 – 30 °F     │      .--.     17 – 28 °F     │
+│   .-(    ).   → 18 – 21 mph  │   .-(    ).   → 14 – 16 mph  │   .-(    ).   ↑ 12 – 15 mph  │   .-(    ).   ↑ 16 – 26 mph  │
+│  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │
+│               0.0 in | 0%    │               0.0 in | 0%    │               0.0 in | 0%    │               0.0 in | 0%    │
+└──────────────────────────────┴──────────────────────────────┴──────────────────────────────┴──────────────────────────────┘
+                                                       ┌─────────────┐                                                       
+┌──────────────────────────────┬───────────────────────┤ Sat 31. Dec ├───────────────────────┬──────────────────────────────┐
+│           Morning            │             Noon      └──────┬──────┘    Evening            │            Night             │
+├──────────────────────────────┼──────────────────────────────┼──────────────────────────────┼──────────────────────────────┤
+│               Overcast       │               Overcast       │               Overcast       │    \  /       Partly cloudy  │
+│      .--.     28 – 35 °F     │      .--.     24 – 35 °F     │      .--.     30 – 33 °F     │  _ /"".-.     24 – 32 °F     │
+│   .-(    ).   ↗ 14 – 16 mph  │   .-(    ).   ↗ 17 – 21 mph  │   .-(    ).   → 11 – 13 mph  │    \_(   ).   → 10 – 11 mph  │
+│  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │    /(___(__)  6 mi           │
+│               0.0 in | 0%    │               0.0 in | 0%    │               0.0 in | 0%    │               0.0 in | 0%    │
+└──────────────────────────────┴──────────────────────────────┴──────────────────────────────┴──────────────────────────────┘
+                                                       ┌─────────────┐                                                       
+┌──────────────────────────────┬───────────────────────┤ Sun 01. Jan ├───────────────────────┬──────────────────────────────┐
+│           Morning            │             Noon      └──────┬──────┘    Evening            │            Night             │
+├──────────────────────────────┼──────────────────────────────┼──────────────────────────────┼──────────────────────────────┤
+│               Cloudy         │               Cloudy         │     \   /     Clear          │     \   /     Clear          │
+│      .--.     21 – 28 °F     │      .--.     30 – 35 °F     │      .-.      24 – 33 °F     │      .-.      23 – 32 °F     │
+│   .-(    ).   ↑ 7 – 10 mph   │   .-(    ).   ↑ 8 – 10 mph   │   ― (   ) ―   ↖ 11 – 17 mph  │   ― (   ) ―   ↖ 12 – 20 mph  │
+│  (___.__)__)  6 mi           │  (___.__)__)  6 mi           │      `-’      6 mi           │      `-’      6 mi           │
+│               0.0 in | 0%    │               0.0 in | 0%    │     /   \     0.0 in | 0%    │     /   \     0.0 in | 0%    │
+└──────────────────────────────┴──────────────────────────────┴──────────────────────────────┴──────────────────────────────┘
+```
 
 ## whoami
+Return the user.
 
 ### Example
 
+    $ whoami
+    torvalds
 
 Returns the current user.
 
-## yes
+## yes [INT=1] {string:y\n}
+Returns a 'y' INT times.
+
+### Example
+
+    $ yes 2 {string:what up\n}
+    what up
+    what up
 
 ## zsh [STRING,...]
 Open a ZSH shell. If STRINGs specified, evaluates strings in ZSH.
 
 ### Example
+
+    $ zsh
+    Harvard-Mark-I% 
