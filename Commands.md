@@ -1,147 +1,156 @@
-yes
----
+## addline [LINE1, LINE2,...] {file:filename}
+Adds all LINEs to file filename. Note that newlines must be included.
 
-Returns a 'y'.
+### Example
+
+    addline "- become sentient\n" "- destroy the world\n" {file:skynet_checklist.rst}
+
+Will add the lines `- become sentient` and `- destroy the world` to the file `skynet_checklist.rst`. 
 
 
-quit/exit
+## alias ALIASNAME COMMAND
+Create alias ALIASNAME for COMMAND.
+
+### Example
+
+    alias LIST_THEM_FILES ls
+
+Then, in an ergonomica prompt, `LIST_THEM_FILES` will function the same way `ls` does.
+
+## bash [STRING,...]
+
+[STRING,...]@Open a Bash shell. If STRINGs specified, evaluate strings in Bash.
+
+### Example
+
+
+## cd
+
+
+### Example
+
+## clear
+
+### Example
+
+## cp
+
+
+
+### Example
+
+
+## echo
+
+
+edit
+----
+
+equal
+-----
+
+ergo_help
 ---------
 
-Quits the ergonomica shell.
+export
+------
 
+find
+----
 
-cd *dir*
---------
-
-Changes to directory *dir*.
-
-
-list/ls [*dir*]
----------------
-
-Lists files in the current directory. If *dir* is specified, will list files in that directory.
-
-
-remove/rm *file*
-----------------
-
-Removes *file* (also accepts directories).
-
-
-mkdir
------
-
-Make directory
-
-
-find *dir* {name:*name*}
-------------------------
-
-Find all files in *dir*, recursively. If *name* is specified, all files within *dir* whos name match that pattern (according to python regexp) will be returned.
-
-
-find_string *dir* {name:*name*}
--------------------------------
-
-Go through all lines in all files in *dir, recursively. Finds lines in these files that match pattern *name.
-
-
-move/mv *path1* *path2*
------------------------
-
-Move a file or directory from *path1* to *path2*.
-
-
-copy/cp *path1* *path2*
------------------------
-
-Copy a file or directory from *path1* to *path2*.
-
-
-echo/print *string*
--------------------
-
-Prints *string*.
-
-
-multiply/mul *string1* *string2*... {num:N}
--------------------------------------------
-
-Outputs *string1*,*string2*,... *N* times.
-
-set/def/var {*var1*:*val1*,*var2*:*val2*,...}
----------------------------------------------
-
-Set *var1* to *val1*, *var2* to *val2*, etc. in the ergonomica namespace.
-
-
-get/val *var*
--------------
-
-Returns the value of *var* in the ergonomica namespace.
-
-
-edit *file1* *file2*...
------------------------
-
-Edit all *file*s specified.
-
-
-size *file1* *file2*...
------------------------
-
-Returns the sizes of all *file*s specified.
-
-
-users
------
-
-Shows the current users on the system. *\*NIX-only*
-
-
-addline *line1* *line2*... {file\:filename}
--------------------------------------------
-
-Appends *lines* to file *filename*.
-
-
-removeline *linenum1* *linenum2*... {file\:filename}
-----------------------------------------------------
-
-Removes lines with index *linenum* from file *filename*.
-
+fish
+----
 
 free
 ----
 
-Returns memory statistics.
+get
+---
 
-
-swap *file1* *file2*
---------------------
-
-Swaps the names of *file1* and *file2*.
-
-
-whoami
+length
 ------
 
-Returns the current user.
+load_config
+-----------
 
+ls
+--
+
+macro
+-----
+
+mkdir
+-----
+
+multiply
+--------
+
+mv
+--
+
+nequal
+------
+
+ping
+----
 
 pwd
 ---
 
-Return the current working directory.
+python
+------
 
+quit
+----
+
+read
+----
+
+removeline
+----------
+
+rm
+--
+
+rmtree
+------
+
+set
+---
+
+shuffle
+-------
+
+size
+----
+
+sort
+----
+
+string_find
+-----------
+
+swap
+----
+
+title
+-----
+
+users
+-----
 
 version
 -------
 
-Return ergonomica version information.
+## weather
 
 
-help [*command*]
-----------------
+## whoami
 
-Prints all commands and their docstrings. If *command* is specified, returns the docstring for command *command*.
+
+Returns the current user.
+
+## yes
+
+## zsh
+
