@@ -1,3 +1,13 @@
+To customize Ergonomica, you can edit the file `~/.ergo/.ergo_profile`. The following commands can be used in `.ergo_profile`:
+
+## Comments
+Comments begin with a \#.
+
+### Example
+
+    # editor power
+    EDITOR emacs
+
 ## EDITOR editorname
 Sets the default editor (used in the `edit` command). Defaults to suplemon.
 
@@ -7,7 +17,7 @@ Sets the default editor (used in the `edit` command). Defaults to suplemon.
 
 
 ## PROMPT prompt_string
-Sets the prompt string (PS1 on bash). \h and \w work the same way.
+Sets the prompt string (`PS1` on bash). `\h` and `\w` work the same way.
 
 ### Example
 
@@ -19,28 +29,61 @@ On running ergonomica, this yields something like:
     (gvanrossum)@(/usr/local/bin)$
 
 
-## ALIAS 
-Makes an alias for a command (loaded on each session).
+## ALIAS aliasname IS command
+Makes an `alias` for a `command` (loaded on each session).
 
-    ALIAS aliasname IS command
+### Example
+
+    ALIAS list_them_files IS ls
+
+In an ergonomica prompt,
+
+    $ list_them_files
+    a.txt
+    b.rst
+    c.png
+
+## PATH path
+Sets the `PATH` for Ergonomica to `path`.
+
+### Example
+
+    PATH /usr/local/bin /usr/bin /bin /usr/sbin /sbin /opt/X11/bin
+
+## VAR
+Defines a variable in the Ergonomica namespace.
+
+    VAR name IS value
+
+### Example
+
+    VAR is_ergonomica_awesome 1
+
+Then, in an ergonomica prompt,
+
+    $ val is_ergonomica_awesome
+    1
 
 
-elif line[0] == "ALIAS":
-try:
-environment.verbs[line[1].split()[0]] = environment.verbs[line[1].split()[1]]
-except KeyError:
-print("[ergo: AliasError]: No such command '%s'." % line[1].split()[1])
-elif line[0] == "PATH":
-environment.PATH += os.pathsep + line[1].replace(" ", os.pathsep)
-elif line[0] == "VAR":
-environment.namespace[line[1].split(" IS ")[0]] = line[1].split(" IS ")[1]
-elif line[0] == "MACRO":
-environment.macros[line[1].split(" IS ")[0]] = line[1].split(" IS ")[1]
-elif line[0] == "THEME":
-environment.theme[line[1].split(" IS ")[0]] = Fore.__dict__[line[1].split(" IS ")[1]]
-#elif line[0][0] == "#":
-#    pass
-else:
-print("[ergo: ConfigError]: Error in .ergo_profile, line='%s'. Line not loaded." % (" ".join(line)))
-except:
-print("[ergo: ConfigError]: Error in .ergo_profile, line='%s'. Line not loaded." % (" ".join(line)))
+## Macro string replacement_string.
+Defines a text macro. Warning: replaces all instances of characters. Be careful.
+
+### Example
+
+   MACRO o_ss ő
+
+Then, in an ergonomica prompt,
+
+   $ echo "Paul Erdo_sss was the greatest mathematician that ever lived."
+   Paul Erdős was the greatest mathematician that ever lived. 
+
+## THEME item color
+Sets the theme of ergonomica. Colors that may be changed are:
+- files (such as displayed in `ls`)
+- match (displayed in things like `string_match`)
+
+### Example
+
+   THEME files RED
+
+Then, in an ergonomica prompt, `ls` will appear red.
