@@ -216,62 +216,145 @@ Open a Fish shell. If STRINGs specified, evaluate strings in Fish.
 
 ### Example
 
-   $ fish
-   Welcome to fish, the friendly interactive shell
-   Type help for instructions on how to use fish
-   ⋊> ~ 
+    $ fish
+    Welcome to fish, the friendly interactive shell
+    Type help for instructions on how to use fish
+    ⋊> ~ 
 
 ## free
 (MacOS doesn't have a free command) Return memory statics.
 
 ### Example
 
-   $ free
-   Wired Memory:		1144 MB
-   Active Memory:		1075 MB
-   Inactive Memory:	994 MB
-   Free Memory:		29 MB
-   Real Mem Total (ps):	208.793 MB
+    $ free
+    Wired Memory:		1144 MB
+    Active Memory:		1075 MB
+    Inactive Memory:	        994 MB
+    Free Memory:		29 MB
+    Real Mem Total (ps):	208.793 MB
 
-## get
+## get[VARNAME,...]
+Get the value of each VAR.
+
+### Example
+
+    $ set {x:2}
+    $ get x
+    2
+
+## length [STRING,...]
+Returns the number of arguments passed.
 
 ### Example
 
-
-## length
-
-### Example
+    $ length 1 2 3
+    3
 
 ## load_config
+Load .ergo_profile.
 
 ### Example
 
-## ls
+    $ LIST_THEM_FILES
+    [ergo: CommandError]: No such command ‘LIST_THEM_FILES’.
+    $ export ALIAS LIST_THEM_FILES IS ls
+    $ load_config
+    $ LIST_THEM_FILES
+    a.txt
+    z.3dv
+    totally_safe_windows_cleaner.bat
+
+
+## ls [DIR,...] {long:BOOL}
+List files in a directory. If long, then will list last edit dates.
 
 ### Example
 
+    $ ls
+    Pictures
+    Public
+    quantum
+    ROMs
+    Stats
+    suplemon
+    tiny5
+    $ ls {long:t}
+    2015-07-08 18:33:09 Pictures
+    2015-07-08 18:33:09 Public
+    2016-12-27 22:43:19 quantum
+    2016-11-25 12:08:05 ROMs
+    2016-09-29 23:43:17 Stats
+    2016-12-28 13:59:21 suplemon
+    2016-12-15 09:59:56 tiny5
 
-## macro
+## macro STRING REPLACEMENT_STRING
+Defines a text macro.
+
 
 ### Example
 
+     $ echo hallo
+     hallo
+     $ macro a ab
+     $ echo hallo
+     habllo
+     
+## mkdir [DIR,...]
+Make DIRs.
 
-## mkdir
+### Example
+     $ ls
+     .
+     ..
+     tumblewe.ed
+     $ mkdir house
+     $ ls
+     house
+     tumblewe.ed
+     $ cd house
+     $ ls
+     .
+     ..
+
+
+## multiply [STRING,...] {num:N}
+Prints its input N times.
+
+### Example
+    
+    $ ls
+    hello.txt
+    world.app
+    $ ls -> multiply --arg {num:2}
+    hello.txt
+    world.app
+    hello.txt
+    world.app 
+
+## mv [FILE,NEWPATH,…]
+Move FILEs to their NEWPATHs.
 
 ### Example
 
-
-## multiply
-
-### Example
-
-
-## mv
-
-### Example
-
+    $ ls
+    graham_chapman
+    john_cleese
+    terry_gilliam
+    eric_idle
+    terry_jones
+    michael_palin
+    $ ls -> (map) x + ‘.py’ -> (splice) -> mv —arg
+    $ ls
+    graham_chapman.py
+    john_cleese.py
+    terry_gilliam.py
+    eric_idle.py
+    terry_jones.py
+    michael_palin.py
 
 ## nequal
+
+
 
 ### Example
 
