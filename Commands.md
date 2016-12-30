@@ -352,43 +352,116 @@ Move FILEs to their NEWPATHs.
     terry_jones.py
     michael_palin.py
 
-## nequal
-
-
-
-### Example
-
-
-## ping
+## nequal STR1 STR2
+Returns STR1 == STR2.
 
 ### Example
+
+    $ nequal terry_gilliam michael_palin
+    True
+    $ nequal graham_chapman graham_chapman
+    False
+
+## ping [HOSTNAME,...]
+See if HOSTNAME is up (ping).
+
+### Example
+    
+    $ ping 8.8.8.8
+    PING 8.8.8.8 (8.8.8.8): 56 data bytes
+    64 bytes from 8.8.8.8: icmp_seq=0 ttl=43 time=114.725 ms
+    
+    --- 8.8.8.8 ping statistics ---
+    1 packets transmitted, 1 packets received, 0.0% packet loss
+    round-trip min/avg/max/stddev = 114.725/114.725/114.725/0.000 ms
+    8.8.8.8 is up 
+
 
 
 ## pwd
+Print the working directory.
+
+### Example
+    
+    $ pwd
+    /opt
+    $ cd metasploit-framework
+    $ pwd
+    /opt/metasploit-framework
+
+
+## python [STRING,...]
+Drop into a python REPL. If STRINGs specified, just execute them in Python.
 
 ### Example
 
-
-## python
-
-### Example
+    $ python 
+    >>> 
 
 
 ## quit
-
-
-
-## read
-
-## removeline
+Quits the ergonomica shell.
 
 ### Example
 
-## rm
+    $ echo hi
+    hi
+    $ quit
+    <back to previous shell>
+
+## read [FILE,...]
+Read all FILEs.
 
 ### Example
 
-## rmtree
+    $ read shopping_list.rst
+    - milk
+    - eggs
+    - bacon
+    - bread
+    - kilowatt laser
+
+## removeline [LINENUM,LINENUM,...] {file:file}
+Remove lines with indices LINENUM from file.
+
+### Example
+
+    $ read we_are_number_one.txt
+    Hey!
+    We are Number One
+    Hey!
+    We are Number One
+    Now listen closely
+    Here's a little lesson in trickery
+    This is going down in history
+    If you wanna be a Villain Number One
+    You have to chase a superhero on the run
+    $ removeline 0 2 {file:we_are_number_one.txt}
+    $ read we_are_number_one.txt
+    We are Number One
+    We are Number One
+    Now listen closely
+    Here's a little lesson in trickery
+    This is going down in history
+    If you wanna be a Villain Number One
+    You have to chase a superhero on the run
+
+## rm [FILE,...]
+Remove FILEs (works for directories as well)
+
+### Example
+
+    $ ls
+    trickery_lesson.mp4
+    dont-touch-that.crunch    
+    superhero.run
+    $ rm dont-touch-that.crunch
+    $ ls
+    trickery_lesson.mp4
+    superhero.run
+
+## rmtree FILE,…
+Removes the entire directory path to each FILE.    
 
 ### Example
 
