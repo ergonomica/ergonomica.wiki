@@ -43,129 +43,333 @@ Open a Bash shell. If STRINGs specified, evaluate strings in Bash.
 
 Thanks to [Jiaaro](http://stackoverflow.com/users/2908/jiaaro) for [this trick](http://stackoverflow.com/posts/68424/revisions).
 
-## cd [FILE,NEWPATH,...]
-Copy files.
+## cd [DIR]
+Changes to directory DIR. If none specified, changes to ~.
 
 ### Example
 
-    cd 
+    $ pwd
+    /opt
+    $ cd metasploit-framework
+    $ pwd
+    /opt/metasploit-framework 
 
 ## clear
+Clears the screen.
+
+## cp [FILE,NEWPATH,...]
+Copy all FILEs to their NEWPATHs.
 
 ### Example
 
-## cp
+    $ ls
+    example_file.3dv
+    $ cp example_file.3dv example_file_copy.3dv
+    $ ls
+    example_file.3dv
+    example_file_copy.3dv
 
+## echo [STRING,...]
+
+Prints its input.
+
+### Example
+
+    $ echo "Hello friend." "How do you do?"
+    Hello friend.
+    How do you do?
+
+## edit [FILE,...]
+Edit FILEs. Uses EDITOR set in .ergo_profile.
+
+### Example
+
+    $ edit a.txt
+    <editor session started>
+
+## equal ITEM1 ITEM2
+Returns ITEM1==ITEM2.
+
+### Example
+
+    $ equal 1 1
+    True
+    $ equal 1 2
+    False
+
+## help [COMMAND,...]
+Display all ergonomica commands. If COMMANDs specified, returns the docstrings and arguments for them.
+
+### Example
+
+```
+$ help
+whoami                     |               Return the user.
+set {KEY:VALUE,...}        |   Set the value of a variable.
+shuffle [VARNAME,...]      |    Get the value of a variable
+help [COMMAND,...]         |                Ergonomica help
+mkdir [DIR,...]            |                     Make DIRs.
+fish [STRING,...]          |  Open a Fish shell. If STRINGs specified, evaluate strings in Fish.
+move [FILE,NEWPATH,...]    |                    Move files.
+string_find [DIR=.] {name:PATTERN=*} |  Finds all lines in files in DIR (recursively) that match PATTERN.
+echo [STRING,...]          |              Prints its input.
+load_config                |            Load .ergo_profile.
+organize [DIR=.] {exp:expression} |  Sorts each file into a folder with name=the match of *exp* in its name.
+addline [LINE1,LINE2,...] {file:filename} |        Adds all LINES to file.
+yes [INT=1] {string:y
+}    |       Returns a 'y' INT times.
+cp [FILE,NEWPATH,...]      |                    Copy files.
+randomize [VARNAME,...]    |    Get the value of a variable
+find [DIR] {name:PATTERN}  |    Finds a file with a pattern
+append [LINE1,LINE2,...] {file:filename} |        Adds all LINES to file.
+size [STRING,...]          |              Prints its input.
+quit                       |    Quits the ergonomica shell.
+copy [FILE,NEWPATH,...]    |                    Copy files.
+val [VARNAME,...]          |    Get the value of a variable
+title TITLE                |  Set the title of the current terminal window.
+removeline [LINENUM1,LINENUM2,...] {file:file} |  Remove lines with indices LINENUM from file. 
+ping HOSTNAME,..           |  See if HOSTNAME is up (ping).
+length [STRING,...] {name:PATTERN=*} |  Returns the length of its input.
+python                     |       Drop into a python REPL.
+def {KEY:VALUE,...}        |   Set the value of a variable.
+version                    |  Return ergonomica version information.
+exit                       |    Quits the ergonomica shell.
+ls [DIR,...] {long:BOOL}   |  List files in a directory. If long, then will list last edit dates.
+memory                     |  (MacOS doesn't have a free command) Return memory statics.
+print [STRING,...]         |              Prints its input.
+mul [STRING,...] {num:N}   |      Prints its input N times.
+reload_config              |            Load .ergo_profile.
+swap FILE1 FILE2           |               Swaps filenames.
+sort [DIR=.] {exp:expression} |  Sorts each file into a folder with name=the match of *exp* in its name.
+users                      |  Returns a list of currently logged in users.
+get [VARNAME,...]          |    Get the value of a variable
+read [FILE,...]            |                   Read a file.
+who                        |  Returns a list of currently logged in users.
+nequal STR1 STR2           |          Returns STR1 == STR2.
+len [STRING,...] {name:PATTERN=*} |  Returns the length of its input.
+var {KEY:VALUE,...}        |   Set the value of a variable.
+pwd                        |   Print the working directory.
+b [STRING,...]             |  Open a Bash shell. If STRINGs specified, evaluate strings in Bash.
+let {KEY:VALUE,...}        |   Set the value of a variable.
+config_reload              |            Load .ergo_profile.
+rm [PATH,...]              |                  Remove files.
+multiply [STRING,...] {num:N} |      Prints its input N times.
+cd DIR                     |        Changes to a directory.
+bash [STRING,...]          |  Open a Bash shell. If STRINGs specified, evaluate strings in Bash.
+zsh [STRING, ...]          |  Open a ZSH shell. If STRINGs specified, evaluate strings in ZSH.
+chdir DIR                  |        Changes to a directory.
+edit [FILE,...]            |                   Edit a file.
+macro CMD1 CMD2            |               Return the user.
+clear                      |             Clears the screen.
+list [DIR,...] {long:BOOL} |  List files in a directory. If long, then will list last edit dates.
+equal [STRING,...]         |              Prints its input.
+remove [PATH,...]          |                  Remove files.
+cat [FILE,...]             |                   Read a file.
+mv [FILE,NEWPATH,...]      |                    Move files.
+alias ALIASNAME COMMAND    |  Create alias ALIASNAME for COMMAND.
+switch FILE1 FILE2         |               Swaps filenames.
+weather [CITYNAME,...]     |  Return the weather for all cities specified.
+organise [DIR=.] {exp:expression} |  Sorts each file into a folder with name=the match of *exp* in its name.
+free                       |  (MacOS doesn't have a free command) Return memory statics.
+w                          |  Returns a list of currently logged in users.
+directory DIR              |        Changes to a directory.
+export EXP,..              |  Append a line to .ergo_profile.
+mem                        |  (MacOS doesn't have a free command) Return memory statics.
+config_load                |            Load .ergo_profile.
+sfind [DIR=.] {name:PATTERN=*} |  Finds all lines in files in DIR (recursively) that match PATTERN.
+rmtree FILE,...            |  Removes the entire directory path to each FILE.
+$ help echo
+echo [STRING,...]          |              Prints its input.
+```
+
+## export [EXP,...]
+Append a line to .ergo_profile.
 
 
 ### Example
 
+    $ LIST_THEM_FILES
+    [ergo: CommandError]: No such command ‘LIST_THEM_FILES’.
+    $ export ALIAS LIST_THEM_FILES IS ls
+    $ load_config
+    $ LIST_THEM_FILES
+    a.txt
+    z.3dv
+    totally_safe_windows_cleaner.bat
 
-## echo
+## find [DIR] {name:PATTERN}
+Finds a file with name matching PATTERN. If no DIR specified, chooses current directory.
+
+### Example
+
+    $ ls
+    a_test_this_is.vba
+    a_cool_code.asm
+    this_doesnt_match.md
+    $ find {name:a.*a}
+    a_test_this_is.vba
+    a_cool_code.asm
 
 
-## edit
+## fish [STRING,...]
+Open a Fish shell. If STRINGs specified, evaluate strings in Fish.
 
-## equal
+### Example
 
-## ergo_help
+   $ fish
+   Welcome to fish, the friendly interactive shell
+   Type help for instructions on how to use fish
+   ⋊> ~ 
 
-## export
+## free
+(MacOS doesn't have a free command) Return memory statics.
+
+### Example
+
+   $ free
+   Wired Memory:		1144 MB
+   Active Memory:		1075 MB
+   Inactive Memory:	994 MB
+   Free Memory:		29 MB
+   Real Mem Total (ps):	208.793 MB
+
+## get
+
+### Example
 
 
-## find
+## length
 
-## fish
+### Example
 
-free
-----
+## load_config
 
-get
----
+### Example
 
-length
-------
+## ls
 
-load_config
------------
+### Example
 
-ls
---
 
-macro
------
+## macro
 
-mkdir
------
+### Example
 
-multiply
---------
 
-mv
---
+## mkdir
 
-nequal
-------
+### Example
 
-ping
-----
 
-pwd
----
+## multiply
 
-python
-------
+### Example
 
-quit
-----
 
-read
-----
+## mv
 
-removeline
-----------
+### Example
 
-rm
---
 
-rmtree
-------
+## nequal
 
-set
----
+### Example
 
-shuffle
--------
 
-size
-----
+## ping
 
-sort
-----
+### Example
 
-string_find
------------
 
-swap
-----
+## pwd
 
-title
------
+### Example
 
-users
------
 
-version
--------
+## python
+
+### Example
+
+
+## quit
+
+
+
+## read
+
+## removeline
+
+### Example
+
+## rm
+
+### Example
+
+## rmtree
+
+### Example
+
+## set
+
+### Example
+
+
+
+## shuffle
+
+### Example
+
+
+## size
+
+### Example
+
+
+## sort
+
+### Example
+
+
+## string_find
+
+### Example
+
+
+## swap
+
+### Example
+
+
+## title
+
+### Example
+
+
+## users
+
+### Example
+
+
+## version
+
+### Example
+
 
 ## weather
 
+### Example
+
 
 ## whoami
+
+### Example
 
 
 Returns the current user.
 
 ## yes
 
-## zsh
+## zsh [STRING,...]
+Open a ZSH shell. If STRINGs specified, evaluates strings in ZSH.
+
+### Example
