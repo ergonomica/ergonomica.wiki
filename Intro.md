@@ -3,11 +3,11 @@ Syntax
 
 In Ergonomica, commands are of the form
 
-   command arg1 arg2,... {kwarg1:val1,kwarg2:val2,...}
+    command arg1 arg2,... {kwarg1:val1,kwarg2:val2,...}
 
 For example, finding all files in the root directory matching :code:`e*o`:
 
-   find / {name:e*o}
+    find / {name:e*o}
 
 
 Piping
@@ -15,11 +15,11 @@ Piping
 
 In Ergonomica, results of commands may be "piped"---the first commands output into the second command's input. This may be accomplished by the syntax
 
-   command arg1,... -> command -- ->...
+    command arg1,... -> command -- ->...
 
 The last command in the chain will have its output printed. For example,
 
-   ls -> rm --
+    ls -> rm --
 
 will remove all files in the current directory.
 
@@ -28,4 +28,4 @@ Operators
 
 Operators allow you to perform functions on sets of arguments being piped. An operator may be used as such:
 
-   command arg1,... -> (operator) expression -> command --,...
+    command arg1,... -> (operator) expression -> command --,...
