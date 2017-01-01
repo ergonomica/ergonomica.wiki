@@ -1,0 +1,1 @@
+With `unittest` installed in Python 2.7 (`pip install unittest`), run `test.py`.
