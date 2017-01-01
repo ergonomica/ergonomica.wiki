@@ -5,9 +5,9 @@ In Ergonomica, commands are of the form
 
     command arg1 arg2,... {kwarg1:val1,kwarg2:val2,...}
 
-For example, finding all files in the root directory matching :code:`e*o`:
+For example, finding all files in the root directory matching the regular expression `e.*o`:
 
-    find / {name:e*o}
+    find / {name:e.*o}
 
 
 Piping
