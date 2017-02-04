@@ -412,6 +412,9 @@ Quits the ergonomica shell.
 ## read [FILE,...]
 Read all FILEs.
 
+### write [LINE,...] {out:file}
+Write all LINEs to file.
+
 ### Example
 
     $ read shopping_list.rst
@@ -656,4 +659,4 @@ Open a ZSH shell. If STRINGs specified, evaluates strings in ZSH.
 ### Example
 
     $ zsh
-    Harvard-Mark-I% 
+    Harvard-Mark-I%
