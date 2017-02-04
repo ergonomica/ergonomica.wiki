@@ -29,3 +29,17 @@ Operators
 Operators allow you to perform functions on sets of arguments being piped. An operator may be used as such:
 
     command arg1,... -> (operator) expression -> command --,...
+
+
+Globbing
+--------
+
+We don't have it. After all, there should be one-- and preferably only one --obvious way to do it. That way is using the `find` command. For example,
+
+Instead of 
+
+    rm *.py
+
+you do
+
+   rm find {name:*.py}
