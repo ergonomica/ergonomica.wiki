@@ -87,3 +87,6 @@ Sets the theme of ergonomica. Colors that may be changed are:
    THEME files RED
 
 Then, in an ergonomica prompt, `ls` will appear red.
+
+# Example config files
+- [@lschumm's config files](https://github.com/lschumm/.ergo_profile]
