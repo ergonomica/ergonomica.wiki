@@ -13,7 +13,7 @@ For example, finding all files in the root directory matching the regular expres
 Piping
 ------
 
-In Ergonomica, results of commands may be "piped"---the first commands output into the second command's input. This may be accomplished by the syntax
+In Ergonomica, results of commands may be "piped"---the first commands output is piped into the second command's input. This may be accomplished by the syntax
 
     command arg1,... -> command -- ->...
 
@@ -26,7 +26,7 @@ will remove all files in the current directory.
 Operators
 ---------
 
-Operators allow you to perform functions on sets of arguments being piped. An operator may be used as such:
+Operators allow you to perform functions on sets of arguments being piped. An operator is used as follows:
 
     command arg1,... -> (operator) expression -> command --,...
 
@@ -42,4 +42,4 @@ Instead of
 
 you do
 
-   rm find {name:*.py}
+    rm find {name:*.py}
