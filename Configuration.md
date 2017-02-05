@@ -1,4 +1,4 @@
-To customize Ergonomica, you can edit the file `~/.ergo/.ergo_profile`. The following commands can be used in `.ergo_profile`:
+To customize Ergonomica, you can edit the file `~/.ergo/.ergo_profile`. You may use the following commands  in `.ergo_profile`:
 
 ## Comments
 Comments begin with a \#. Blank lines are also ignored.
@@ -78,7 +78,7 @@ Then, in an ergonomica prompt,
    Paul Erdős was the greatest mathematician that ever lived. 
 
 ## THEME item color
-Sets the theme of ergonomica. Colors that may be changed are:
+Sets the theme of ergonomica. Colors that you can change are:
 - files (such as displayed in `ls`)
 - match (displayed in things like `string_match`)
 
