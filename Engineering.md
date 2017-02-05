@@ -3,7 +3,7 @@ This page details all engineering of Ergonomica. Absolutely none of this page is
 How It Works
 ============
 
-Ergonomica works by first reading user text input through a `readline` `input` instance. Once this is performed, the command in question is split by `->` characters, and each statement is evaluated seperately.
+Ergonomica works by first reading user text input through a `prompt_toolkit` `input` instance. Once this is performed, the command in question is split by `->` characters, and each statement is evaluated seperately.
 
 There are 2 majorly important things in running Ergonomica—the environment and pipeline. The environment is a series of variables that vary by terminal session:
 
