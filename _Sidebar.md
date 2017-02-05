@@ -6,6 +6,8 @@
 
 [[Configuration]]
 
+[[Modules]]
+
 # Development
 
 [[Engineering]]
