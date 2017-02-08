@@ -53,7 +53,7 @@ Then, install the Python dependencies
 pip install --user ptpython
 ```
 
-Finally, set up Ergonomica config files by running
+Finally, set up Ergonomica's config files by running
 
 ```
 ergo_setup.sh
