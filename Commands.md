@@ -661,6 +661,27 @@ Open a ZSH shell. If STRINGs specified, evaluates strings in ZSH.
     $ zsh
     Harvard-Mark-I%
 
+## help [COMMANDNAME,...] [syntax] [commands] [list_modules]
+Accepts one (1) above argument. If syntax specified, prints introduction and syntax for ergonomica. If commands specified, prints all commands. If command names are specified, prints those commands' docstrings. If list_modules specified, prints all installed modules. If no arguments passed, prints its own help (something like this description).
+
+### Example
+
+   $ help
+   Welcome to the Ergonomica Help System! What would you like help with?
+
+      help syntax      - print introduction and syntax for ergonomica
+      help commands    - print all commands and their docstrings
+      help COMMANDNAME - prints the docstring of command COMMANDNAME
+      list_modules     - list all installed modules
+
+   (you can enter multiple commands, like 'help syntax export'
+   $ help ls
+   ls [DIR,...] {long:BOOL}   |  List files in a directory. If long, then will list last edit dates.
+
+   Visit https://github.com/ergonomica/ergonomica/wiki for more documentation.
+
+   
+
 ## license [show w] [show c]
 If no arguments passed, simply returns help. Passing `show w` shows the warranty of the program, and `show c` shows the copyright.
 
