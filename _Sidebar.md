@@ -8,6 +8,8 @@
 
 [[Modules]]
 
+[[Installation]]
+
 # Development
 
 [[Engineering]]
