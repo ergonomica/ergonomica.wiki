@@ -1,5 +1,5 @@
-Mac OS X
-========
+Mac OS X (through Homebrew)
+=======================
 
 Install Homebrew by running:
 
@@ -22,11 +22,19 @@ brew install ergonomica
 Then, install the Python dependencies
 
 ```
-pip install --user ptpython
+pip install --user ptpython pyvim
+```
+Linux or Mac (through pip)
+==========================
+
+Just run
+
+```
+pip install ergonomica
 ```
 
-Linux
-=====
+Linux (through Linuxbrew)
+=========================
 
 Install Linuxbrew by running:
 
@@ -50,7 +58,7 @@ brew install ergonomica
 Then, install the Python dependencies
 
 ```
-pip install --user ptpython
+pip install --user ptpython pyvim
 ```
 
 Finally, set up Ergonomica's config files by running
