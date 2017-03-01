@@ -1,12 +1,12 @@
-### [Vortex](GitHub.com/ergonomica/package-vortex)
+### [Vortex](https://GitHub.com/ergonomica/package-vortex)
 Warp-point like directory aliases.
 
+### [Package](https://github.com/ergonomica/package-package)
+Ergonomica package installation manager.
 
-### [Macros](GitHub.com/ergonomica/package-macros)
+### [Macros](https://GitHub.com/ergonomica/package-macros)
 Cool macros for Ergonomica.
 
-### [GDrive](GitHub.com/ergonomica/package-gdrive)
+### [Weather](https://GitHub.com/ergonomica/package-weather)
 
-### [Weather](GitHub.com/ergonomica/package-weather)
-
-### [Crypto](GitHub.com/ergonomica/package-crypto)
+### [Crypto](https://GitHub.com/ergonomica/package-crypto)
