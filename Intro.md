@@ -3,7 +3,27 @@ Syntax
 
 In Ergonomica, commands are of the form
 
-    command arg1 arg2,... {kwarg1:val1,kwarg2:val2,...}
+    command arg1 arg2,...
+
+It is common practice to allow for "options" through arguments that are preceded by a dash, like so
+
+    ls -l
+
+
+Conditional/Loop Syntax
+-----------------------
+
+If blocks
+~~~~~~~~~
+
+    if a b
+
+
+
+Lambda Functions
+----------------
+
+Coming soon!!
 
 For example, finding all files in the root directory matching the regular expression `e.*o`:
 
