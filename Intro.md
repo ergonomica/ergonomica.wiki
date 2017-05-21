@@ -1,65 +1,68 @@
-Syntax
-======
+*NOTE:* In this guide, '.:' represents an Ergonomica prompt.
+Ergonomica tries to find a balance between traditional POSIX argument specifications and more modern, standardized, functional programming language features. 
 
-In Ergonomica, commands are of the form
+Commands
+========
 
-    command arg1 arg2,...
+Commands accept normal POSIX-style command-line arguments. Here's an example:
 
-It is common practice to allow for "options" through arguments that are preceded by a dash, like so
+```
+Naval Fate.
 
-    ls -l
+Usage:
+  naval_fate ship new <name>...
+  naval_fate ship <name> move <x> <y> [--speed=<kn>]
+  naval_fate ship shoot <x> <y>
+  naval_fate mine (set|remove) <x> <y> [--moored|--drifting]
+  naval_fate -h | --help
+  naval_fate --version
 
+Options:
+  -h --help     Show this screen.
+  --version     Show version.
+  --speed=<kn>  Speed in knots [default: 10].
+  --moored      Moored (anchored) mine.
+  --drifting    Drifting mine.
+```
 
-Conditional/Loop Syntax
------------------------
+Although this syntax is based on what is standard in UNIX man pages, the official standard that Ergonomica uses is 
+Normal commands are of the format you'd expect. For example:
 
-If blocks
-~~~~~~~~~
+```
+.: ls
+a.txt
+b.jpeg
+.
+.
+.
+.: whoami
+lschumm
+```
 
-    if a b
+Flags also work how you'd expect them to:
+ 
+```
+.: ls --date
+1991-02-20 00:13:37 a.txt
+.
+.
+.
+```
 
+Functions
+=========
 
+Functions may be defined in Ergonomica. The general syntax for defining a function in Python is:
 
-Lambda Functions
-----------------
+```
+def function_name COMMAND_ARGUMENT_SYNTAX
+   FUNCTION ARGS...
+   FUNCTION2 ARGS2...
+```
 
-Coming soon!!
+For example, here is a definition of a `ls` wrapper command:
 
-For example, finding all files in the root directory matching the regular expression `e.*o`:
-
-    find / {name:e.*o}
-
-
-Piping
-------
-
-In Ergonomica, results of commands may be "piped"---the first commands output is piped into the second command's input. This may be accomplished by the syntax
-
-    command arg1,... -> command -- ->...
-
-The last command in the chain will have its output printed. For example,
-
-    ls -> rm --
-
-will remove all files in the current directory.
-
-Operators
----------
-
-Operators allow you to perform functions on sets of arguments being piped. An operator is used as follows:
-
-    command arg1,... -> (operator) expression -> command --,...
-
-
-Globbing
---------
-
-We don't have it. After all, there should be one-- and preferably only one --obvious way to do it. That way is using the `find` command. For example,
-
-Instead of 
-
-    rm *.py
-
-you do
-
-    rm find {name:*.py}
+```
+def ls_wrapper [DIRECTORY] [--show-the-date]
+    
+```
