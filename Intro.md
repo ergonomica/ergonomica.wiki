@@ -1,4 +1,5 @@
-*NOTE:* In this guide, '.:' represents an Ergonomica prompt.
+**NOTE:** In this guide, '.:' represents an Ergonomica prompt.
+
 Ergonomica tries to find a balance between traditional POSIX argument specifications and more modern, standardized, functional programming language features. 
 
 Commands
@@ -61,9 +62,11 @@ def function_name COMMAND_ARGUMENT_SYNTAX
    FUNCTION2 ARGS2...
 ```
 
+Ergonomica uses whitespace, similar to Python. **Note that the only indentation that Ergonomica currently supports is 3 spaces.**
+
 For example, here is a definition of a `ls` wrapper command:
 
 ```
-def ls_wrapper [DIRECTORY] [--show-the-date]
-    
+def ls_wrapper DIRECTORY [--show-the-date]
+   if $--show-the-date {ls $DIRECTORY --date} {ls $DIRECTORY}
 ```
