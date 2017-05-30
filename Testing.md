@@ -1,1 +1,1 @@
-With `unittest` installed in Python 2.7 (`pip install unittest`), run `test.py`.
+Ergonomica uses Travis CI (configuration file found at :code:`.travis.yml`) for continuous integration. It uses unittest as well as pylint (non-adherence to pylint means a failed test).
