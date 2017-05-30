@@ -51,6 +51,12 @@ Flags also work how you'd expect them to:
 .
 ```
 
+and you can separate multiple commands with a semicolon (;)
+
+.. code::
+
+   cd /;ls
+
 Functions
 =========
 
