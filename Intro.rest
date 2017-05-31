@@ -7,7 +7,7 @@ Commands
 
 Commands accept normal POSIX-style command-line arguments. Here's an example:
 
-```
+.. code::
 Naval Fate.
 
 Usage:
@@ -24,32 +24,30 @@ Options:
   --speed=<kn>  Speed in knots [default: 10].
   --moored      Moored (anchored) mine.
   --drifting    Drifting mine.
-```
 
 Although this syntax is based on what is standard in UNIX man pages, the official standard that Ergonomica uses is 
 Normal commands are of the format you'd expect. For example:
 
-```
-.: ls
-a.txt
-b.jpeg
-.
-.
-.
+.. code::
 
-.: whoami
-lschumm
-```
+    .: ls
+    a.txt
+    b.jpeg
+    .
+    .
+    .
+
+    .: whoami
+    lschumm
 
 Flags also work how you'd expect them to:
  
-```
-.: ls --date
-1991-02-20 00:13:37 a.txt
-.
-.
-.
-```
+.. code::
+    .: ls --date
+    1991-02-20 00:13:37 a.txt
+    .
+    .
+    .
 
 and you can separate multiple commands with a semicolon (;)
 
