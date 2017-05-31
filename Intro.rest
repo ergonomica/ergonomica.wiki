@@ -1,4 +1,4 @@
-**NOTE:** In this guide, '.:' represents an Ergonomica prompt.
+**NOTE:** In this guide, ':code:`.:`' represents an Ergonomica prompt.
 
 Ergonomica tries to find a balance between traditional POSIX argument specifications and more modern, standardized, functional programming language features. 
 
