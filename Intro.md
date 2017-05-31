@@ -76,3 +76,32 @@ For example, here is a definition of a `ls` wrapper command:
 def ls_wrapper DIRECTORY [--show-the-date]
    if $--show-the-date {ls $DIRECTORY --date} {ls $DIRECTORY}
 ```
+
+Expressions + Lambda Functions
+==============================
+
+Ergonomica has, true to s-expression syntax, ways of inserting the results of commands or variables, as well as inserting anonymous functions. For example, the `if` command accepts two function names as arguments, like so
+
+```
+.: if true ls
+=> a.txt
+   b.rst
+   .
+   .
+   .
+```
+
+You can also insert functions defined within parentheses ( () ):
+
+```
+.: if true (print a)
+   => a
+.: if false (print b)
+```
+
+as well as values of expressions
+
+```
+.: if true (print $(whoami))
+   => lschumm
+````
