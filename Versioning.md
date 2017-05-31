@@ -1,0 +1,1 @@
+One may notice how high Ergonomica version numbers are, given that it's already alpha software at best. This is a result of it using strict semantic versioning---whenever syntax is no longer backwards compatible (i.e. a major language redesign), the main version number is updated. See [the official semantic versioning specification](https://semver.org) for more details.
