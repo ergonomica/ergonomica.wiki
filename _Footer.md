@@ -1,1 +1,1 @@
-Licensed under the GPLv3.0 license. (c) 2016, [@mtklabs](https://github.com/mtklabs).
+Licensed under the GPLv2.0 license. (c) 2016-2017, [@mtklabs](https://github.com/mtklabs).
