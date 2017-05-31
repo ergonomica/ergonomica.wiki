@@ -1,5 +1,5 @@
 Welcome to the ergonomica wiki!
 
-To get started, go to the Intro section.
+To get started, go to the [[Intro]] section.
 
-To learn how to contribute, go to Contributing.
+To learn how to contribute, go to [[Contributing]].
