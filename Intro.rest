@@ -5,7 +5,7 @@ Ergonomica tries to find a balance between traditional POSIX argument specificat
 Commands
 ========
 
-Commands accept normal "POSIX-style" command-line arguments. Although this syntax is based on what is standard in UNIX man pages, the official standard that Ergonomica uses is `docopt's  <https://docopt.org/>`_.
+Commands accept normal "POSIX-style" command-line arguments. Although this syntax is based on what is standard in UNIX man pages, the official standard that Ergonomica uses is `docopt's  <http://docopt.org/>`_.
 
 Normal commands are of the format you'd expect. For example:
 
