@@ -69,7 +69,7 @@ For example, here is a definition of a `ls` wrapper command:
 Expressions + Lambda Functions
 ==============================
 
-Ergonomica has, true to s-expression syntax, ways of inserting the results of commands or variables, as well as inserting anonymous functions. For example, the `if` command accepts two function names as arguments, like so
+Ergonomica has, true to s-expression syntax, ways of inserting the results of commands or variables, as well as inserting anonymous functions. For example, the :code:`if` command accepts two function names as arguments, like so
 
 .. code::
     .: if true ls
