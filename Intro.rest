@@ -79,9 +79,10 @@ Ergonomica has, true to s-expression syntax, ways of inserting the results of co
        .
        .
 
-You can also insert functions defined within parentheses ( `()` ):
+You can also insert functions defined within parentheses ( :code:`()` ):
 
 .. code::
+
     .: if true (print a)
        => a
     .: if false (print b)
@@ -89,5 +90,6 @@ You can also insert functions defined within parentheses ( `()` ):
 as well as values of expressions
 
 .. code::
+
     .: if true (print $(whoami))
     => lschumm
