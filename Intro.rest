@@ -5,16 +5,16 @@ Ergonomica tries to find a balance between traditional POSIX argument specificat
 .. code::
 
     def warp_list
-        cat ~/.ergo/.wp | map split "->" | map print {0}
+        cat ~/.ergo/.wp | map split {0} "->" | map print {0}
 
     def warp NAME
-        cat ~/.ergo/.wp | map split "->" | map (if (eq {0} ${NAME}) (cd {1}))
+        cat ~/.ergo/.wp | map split {0} "->" | map (if (eq {0} ${NAME}) (cd {1}))
 
     def create_warp NAME PATH
         print ${NAME} "->" ${PATH} | write ~/.ergo/.wp
 
     def delete_warp NAME
-        cat ~/.ergo/.wp | map split "->" | map (if (neq {0} ${NAME}) (print {0} "->" {1} | write ~/.ergo/.wp-new))
+        cat ~/.ergo/.wp | map split {0} "->" | map (if (neq {0} ${NAME}) (print {0} "->" {1} | write ~/.ergo/.wp-new))
         mv ~/.ergo/.wp-new ~/.ergo/.wp
 
 Commands
