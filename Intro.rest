@@ -1,6 +1,21 @@
 **NOTE:** In this guide, ':code:`.:`' represents an Ergonomica prompt.
 
-Ergonomica tries to find a balance between traditional POSIX argument specifications and more modern, standardized, functional programming language features. 
+Ergonomica tries to find a balance between traditional POSIX argument specifications and more modern, standardized, functional programming language features. Here's an example of a simple warp point script written in Ergonomica:
+
+.. code::
+
+    def warp_list
+        cat ~/.ergo/.wp | map split "->" | map print {0}
+
+    def warp NAME
+        cat ~/.ergo/.wp | map split "->" | map (if (eq {0} ${NAME}) (cd {1}))
+
+    def create_warp NAME PATH
+        print ${NAME} "->" ${PATH} | write ~/.ergo/.wp
+
+    def delete_warp NAME
+        cat ~/.ergo/.wp | map split "->" | map (if (neq {0} ${NAME}) (print {0} "->" {1} | write ~/.ergo/.wp-new))
+        mv ~/.ergo/.wp-new ~/.ergo/.wp
 
 Commands
 ========
